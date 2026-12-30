@@ -28,6 +28,7 @@ ENV = bool(os.environ.get("ENV", False))
 LOGS = logging.getLogger("اعداد علش")
 cmdhr = Config.COMMAND_HAND_LER
 
+VPS_NOLOAD = []
 if ENV:
     VPS_NOLOAD = ["سيرفر"]
 elif os.path.exists("config.py"):
@@ -207,12 +208,12 @@ async def load_plugins(folder, extfolder=None):
                             if check > 5:
                                 break
                 else:
-                    os.remove(Path(f"{plugin_path}/{shortname}.py"))
+                    LOGS.info(f"تم تخطي الإضافة {shortname} حسب إعداد NO_LOAD")
             except Exception as e:
                 if shortname not in failure:
                     failure.append(shortname)
-                os.remove(Path(f"{plugin_path}/{shortname}.py"))
-                LOGS.info(
+                # Keep source files intact when a plugin cannot be loaded.
+                LOGS.error(
                     f"لم يتم تحميل {shortname} بسبب خطأ {e}\nمسار الملف {plugin_path}"
                 )
     if extfolder:
@@ -249,7 +250,8 @@ async def verifyLoggerGroup():
             LOGS.error("هنالك خطا ما للتعرف على فار كروب الحفظ\n" + str(e))
     else:
         descript = "⪼ هذه هي مجموعه الحفظ الخاصه بك لا تحذفها ابدا  𓆰."
-        photobt = await sbb_b.upload_file(file="razan/pic/Jmthonp.jpg")
+        photo_path = Path("razan/pic/Jmthonp.jpg")
+        photobt = await sbb_b.upload_file(file=str(photo_path)) if photo_path.is_file() else None
         _, groupid = await create_supergroup(
             "كروب بوت علش", sbb_b, Config.TG_BOT_USERNAME, descript, photobt
         )
@@ -274,7 +276,8 @@ async def verifyLoggerGroup():
             LOGS.error("حدث خطأ اثناء التعرف على كروب التخزين\n" + str(e))
     else:
         descript = "❃ لا تحذف او تغادر المجموعه وظيفتها حفظ رسائل التي تأتي على الخاص"
-        photobt = await sbb_b.upload_file(file="razan/pic/Jmthonp.jpg")
+        photo_path = Path("razan/pic/Jmthonp.jpg")
+        photobt = await sbb_b.upload_file(file=str(photo_path)) if photo_path.is_file() else None
         _, groupid = await create_supergroup(
             "مجموعة التخزين", sbb_b, Config.TG_BOT_USERNAME, descript, photobt
         )
