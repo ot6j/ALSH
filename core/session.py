@@ -10,6 +10,19 @@ from .logger import logging
 LOGS = logging.getLogger("سورس علش")
 __version__ = "2.10.6"
 
+# Fail early with a clear message instead of attempting an invalid Telegram login.
+_missing = []
+if not Config.APP_ID:
+    _missing.append("APP_ID")
+if not Config.API_HASH:
+    _missing.append("API_HASH")
+if not Config.STRING_SESSION:
+    _missing.append("STRING_SESSION")
+if not Config.TG_BOT_TOKEN:
+    _missing.append("TG_BOT_TOKEN")
+if _missing:
+    raise RuntimeError("متغيرات التشغيل المطلوبة غير مضبوطة: " + ", ".join(_missing))
+
 loop = None
 
 if Config.STRING_SESSION:
