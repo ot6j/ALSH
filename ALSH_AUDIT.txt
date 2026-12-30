@@ -1,0 +1,19 @@
+ALSH USERBOT - audit notes
+Project branding: ALSH / علش. Telegram support channel: @P_P_69.
+Original LICENSE and copyright notices are retained (AGPL-3.0 compliance).
+
+Changes in this prepared build:
+- Configuration loader now uses sample_config.py when deployed without local config.py.
+- Railway Procfile explicitly enables environment-based configuration.
+- Plugin loader no longer deletes disabled or failed-to-load plugin source files.
+- VPS_NOLOAD is initialized for all startup modes.
+- APP_ID default changed to 0 so missing credentials are not silently replaced by a fake ID.
+- Default timezone changed to Asia/Baghdad.
+- Dockerfile now builds the checked-out source rather than cloning a different repository.
+- Added DEPLOY_RAILWAY_AR.md with required Railway variables.
+
+Validation:
+- Python source files parse successfully (172 checked).
+- Live Telegram login, bot token, database behavior, and all plugin commands have not been tested.
+- Runtime deployment still requires valid APP_ID, API_HASH, STRING_SESSION, and TG_BOT_TOKEN.
+- Keep all credentials in hosting environment variables; never commit them.
